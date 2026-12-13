@@ -1,0 +1,59 @@
+# Usage
+
+[Back to overview](README.md) · [How to load](getting_started.md#loading-the-features)
+
+## Which feature should I use?
+
+| Question | Feature |
+|---|---|
+| Which verses use much the same words? | `simlex` |
+| Is an unusual word picked up elsewhere? | `rarelemma` |
+| Is this wording quoted or formulaic? | `sharedphrase` |
+| Where is a similar idea expressed differently? | `simdomain` |
+| Is there a parallel story or argument? | `simwindow` |
+| Who else does this to that? | `clausepar` |
+| What is the closest verse in another book? | `bestcross` |
+
+## Following edges
+
+```python
+def ref(node):
+    return ' '.join(map(str, T.sectionFromNode(node)))
+
+verse = T.nodeFromSection(('Matthew', 3, 3))
+
+# .b() reads both directions; sort by score yourself
+for other, value in sorted(E.simlex.b(verse), key=lambda x: -x[1])[:5]:
+    print(ref(other), value / 1_000_000)
+```
+
+| Call | Returns |
+|---|---|
+| `E.name.f(n)` | links stored from `n` |
+| `E.name.t(n)` | links stored pointing to `n` |
+| `E.name.b(n)` | both |
+
+Use `.b()` for `rarelemma`, `sharedphrase`, `simwindow`, `clausepar` and `simbook`, which store each pair only once.
+
+## Combining features
+
+A link found by several independent methods is worth a closer look.
+
+```python
+def neighbours(edge, node):
+    return {other for other, _ in edge.b(node)}
+
+strong = (neighbours(E.simlex, verse)
+          & neighbours(E.sharedphrase, verse))
+print([ref(v) for v in sorted(strong)])
+```
+
+## Search templates
+
+```text
+v1:verse book=Matthew chapter=3 verse=3
+v2:verse
+v1 <simlex> v2
+```
+
+`-simlex>` follows stored direction, `<simlex-` the reverse, `<simlex>` either. These templates are untested.

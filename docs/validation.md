@@ -1,0 +1,45 @@
+# Validation and limitations
+
+[Back to overview](README.md)
+
+## How the code was tested
+
+All eleven notebooks were run on the real N1904 data files, using a small stand-in for the Text-Fabric interface because Text-Fabric was not available. The calculations ran. **Loading and saving with real Text-Fabric are untested.**
+
+## Known case: Isaiah 40:3 in the Gospels
+
+Scores for links from Matthew 3:3:
+
+| Feature | Mark 1:3 | Luke 3:4 | John 1:23 |
+|---|---|---|---|
+| `simlex` | 0.853 | 0.845 | 0.597 |
+| `rarelemma` | 8.6 | 8.6 | no link |
+| `sharedphrase` | 53.7 | 65.6 | 39.4 |
+| `simdomain` | 0.874 | 0.833 | 0.528 |
+
+John has no `rarelemma` link because he words the quotation differently (εὐθύνατε), so τρίβος is absent.
+
+## Known case: parallel passages (`simwindow`)
+
+| Parallel | Windows start at | Score |
+|---|---|---|
+| Preaching of John the Baptist | Matthew 3:6, Luke 3:6 | 0.825 |
+| Feeding of the five thousand | Matthew 14:14, Mark 6:34 | 0.683 |
+| Lord's Prayer | Matthew 6:9, Luke 11:2 | 0.594 |
+| Angels, Sodom and false teachers | 2 Peter 2:8, Jude 6 | 0.292 |
+
+The `simwindow` cut-off (0.28) was chosen with the last case in mind, so that case is not independent evidence.
+
+## What has not been done
+
+- No precision or recall measurement against a reference set of cross-references or synopsis tables.
+- No systematic tuning of thresholds.
+- No manual review of the links beyond the examples in these documents.
+
+## General limitations
+
+- A high score means shared vocabulary or meaning codes. It does not show quotation, dependence or direction of borrowing.
+- Links are limited to the New Testament. Two verses may be related only through a source outside it.
+- Short verses can score high on very little material.
+- Verse boundaries are editorial and can split a unit.
+- Homonymous lemmas are not distinguished.
