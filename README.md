@@ -46,6 +46,10 @@ flowchart LR
     T[existing tfidfns] --> K[08 simbook]
 ```
 
+## Responsible disclosure
+
+The code to generate this data- and documentation set was created with assistance from OpenAI Codex.  
+
 ## Licence
 
 The notebooks declare the generated features as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
