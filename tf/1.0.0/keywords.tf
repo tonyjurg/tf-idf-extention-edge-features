@@ -8,7 +8,7 @@
 @version=1.0.0
 @website=https://github.com/tonyjurg/Create_TF-IDF_Text-Fabric_features
 @writtenBy=Text-Fabric
-@dateWritten=2026-12-13T16:13:08+00:00Z
+@dateWritten=2026-12-14T23:22:20+00:00Z
 
 382714	υἱός γένεσις βίβλος Δαυίδ Ἀβραάμ
 γεννάω Ἰσαάκ Ἰακώβ Ἰούδας Ἀβραάμ
