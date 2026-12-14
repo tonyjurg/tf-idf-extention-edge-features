@@ -6,27 +6,27 @@ These documents describe the Text-Fabric features built on TF-IDF in this reposi
 
 | Document | Contents |
 |---|---|
-| [Getting started](getting_started.md) | requirements, run order, loading |
-| [Methodology](methodology.md) | how the weights and similarities are calculated |
-| [Usage](usage.md) | querying the features, choosing the right one |
-| [Validation and limitations](validation.md) | what has been checked, what has not |
+| [Getting started](docs/getting_started.md) | requirements, run order, loading |
+| [Methodology](docs/methodology.md) | how the weights and similarities are calculated |
+| [Usage](docs/usage.md) | querying the features, choosing the right one |
+| [Validation and limitations](docs/validation.md) | what has been checked, what has not |
 
 ## Features
 
 | Feature | Kind | Finds or describes | Notebook |
 |---|---|---|---|
-| [tfidf, tfidfns](features/tfidf.md) | word | distinctive word forms per book | `create_tfidf_features` |
-| [lemdf, lemidf, lemtfidf](features/lemma_weights.md) | word | distinctive lemmas per verse | `01_foundation_lemma_tfidf` |
-| [simlex](features/simlex.md) | edge, verse | shared vocabulary | `02_edge_simlex` |
-| [rarelemma](features/rarelemma.md) | edge, verse | rare-word catchwords | `03_edge_rarelemma` |
-| [sharedphrase](features/sharedphrase.md) | edge, verse | shared lemma sequences | `04_edge_sharedphrase` |
-| [simdomain](features/simdomain.md) | edge, verse | shared Louw-Nida meanings | `05_edge_simdomain` |
-| [simwindow](features/simwindow.md) | edge, verse | similar five-verse passages | `06_edge_simwindow` |
-| [clausepar](features/clausepar.md) | edge, clause | same verb with same subject or object | `07_edge_clausepar` |
-| [simbook](features/simbook.md) | edge, book | similar books | `08_edge_simbook` |
-| [keywords](features/keywords.md) | node, verse | distinctive lemmas of a verse | `09_node_keywords` |
-| [bestcross, bestcrossref](features/bestcross.md) | edge and node, verse | best match in another book | `10_edge_bestcross` |
-| [cluster, clusterterms](features/cluster.md) | node, verse | thematic groups (experimental) | `11_node_cluster` |
+| [tfidf, tfidfns](docs/features/tfidf.md) | word | distinctive word forms per book | `create_tfidf_features` |
+| [lemdf, lemidf, lemtfidf](docs/features/lemma_weights.md) | word | distinctive lemmas per verse | `01_foundation_lemma_tfidf` |
+| [simlex](docs/features/simlex.md) | edge, verse | shared vocabulary | `02_edge_simlex` |
+| [rarelemma](docs/features/rarelemma.md) | edge, verse | rare-word catchwords | `03_edge_rarelemma` |
+| [sharedphrase](docs/features/sharedphrase.md) | edge, verse | shared lemma sequences | `04_edge_sharedphrase` |
+| [simdomain](docs/features/simdomain.md) | edge, verse | shared Louw-Nida meanings | `05_edge_simdomain` |
+| [simwindow](docs/features/simwindow.md) | edge, verse | similar five-verse passages | `06_edge_simwindow` |
+| [clausepar](docs/features/clausepar.md) | edge, clause | same verb with same subject or object | `07_edge_clausepar` |
+| [simbook](docs/features/simbook.md) | edge, book | similar books | `08_edge_simbook` |
+| [keywords](docs/features/keywords.md) | node, verse | distinctive lemmas of a verse | `09_node_keywords` |
+| [bestcross, bestcrossref](docs/features/bestcross.md) | edge and node, verse | best match in another book | `10_edge_bestcross` |
+| [cluster, clusterterms](docs/features/cluster.md) | node, verse | thematic groups (experimental) | `11_node_cluster` |
 
 ## How the notebooks depend on each other
 
