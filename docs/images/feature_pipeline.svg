@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">From Greek verses to related-passage links</title>
+  <desc id="desc">Four steps show two Text-Fabric verses becoming retained lemmas, TF-IDF weights, and a simlex cosine link. Other features compare phrase order, meaning codes, windows, or clauses.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#54716f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="358" rx="18" fill="#f8f6f1" stroke="#dedbd0"/>
+  <text x="38" y="44" fill="#17363d" font-family="Arial, sans-serif" font-size="23" font-weight="700">How a lexical link is made</text>
+  <text x="39" y="69" fill="#607077" font-family="Arial, sans-serif" font-size="14">A concrete example from Matthew 3:3 and Mark 1:3</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="38" y="96" width="221" height="196" rx="13" fill="#fffefa" stroke="#cfdcd5"/>
+    <circle cx="62" cy="120" r="14" fill="#0f766e"/><text x="57" y="125" fill="white" font-size="13" font-weight="700">1</text>
+    <text x="84" y="126" fill="#17363d" font-size="16" font-weight="700">Verse nodes</text>
+    <text x="55" y="164" fill="#24464a" font-size="15" font-weight="700">Matthew 3:3</text>
+    <text x="55" y="187" fill="#607077" font-size="13">Ἑτοιμάσατε τὴν ὁδὸν …</text>
+    <text x="55" y="225" fill="#24464a" font-size="15" font-weight="700">Mark 1:3</text>
+    <text x="55" y="248" fill="#607077" font-size="13">Ἑτοιμάσατε τὴν ὁδὸν …</text>
+
+    <rect x="302" y="96" width="221" height="196" rx="13" fill="#fffefa" stroke="#cfdcd5"/>
+    <circle cx="326" cy="120" r="14" fill="#0f766e"/><text x="321" y="125" fill="white" font-size="13" font-weight="700">2</text>
+    <text x="348" y="126" fill="#17363d" font-size="16" font-weight="700">Retained lemmas</text>
+    <text x="319" y="164" fill="#24464a" font-size="16">βοάω · ἔρημος</text>
+    <text x="319" y="192" fill="#24464a" font-size="16">ἑτοιμάζω · τρίβος</text>
+    <text x="319" y="225" fill="#607077" font-size="13">Inflections count together.</text>
+    <text x="319" y="248" fill="#607077" font-size="13">Articles and some other</text>
+    <text x="319" y="266" fill="#607077" font-size="13">parts of speech are omitted.</text>
+
+    <rect x="566" y="96" width="221" height="196" rx="13" fill="#fffefa" stroke="#cfdcd5"/>
+    <circle cx="590" cy="120" r="14" fill="#0f766e"/><text x="585" y="125" fill="white" font-size="13" font-weight="700">3</text>
+    <text x="612" y="126" fill="#17363d" font-size="16" font-weight="700">Weight by rarity</text>
+    <text x="583" y="163" fill="#24464a" font-size="15">τρίβος: 3 verses</text>
+    <text x="583" y="188" fill="#24464a" font-size="15">IDF ≈ 8.594</text>
+    <text x="583" y="220" fill="#607077" font-size="13">Count × IDF, then make</text>
+    <text x="583" y="240" fill="#607077" font-size="13">each verse vector length 1.</text>
+    <text x="583" y="267" fill="#9a7441" font-size="13">Rare shared terms matter more.</text>
+
+    <rect x="830" y="96" width="231" height="196" rx="13" fill="#e9f4ef" stroke="#a8d1c2"/>
+    <circle cx="854" cy="120" r="14" fill="#0f766e"/><text x="849" y="125" fill="white" font-size="13" font-weight="700">4</text>
+    <text x="876" y="126" fill="#17363d" font-size="16" font-weight="700">Compare verses</text>
+    <text x="847" y="170" fill="#0f766e" font-size="22" font-weight="700">cosine ≈ 0.853</text>
+    <text x="847" y="202" fill="#24464a" font-size="14">simlex link</text>
+    <text x="847" y="231" fill="#607077" font-size="13">Similar vocabulary profile;</text>
+    <text x="847" y="251" fill="#607077" font-size="13">not an 85.3% probability.</text>
+  </g>
+  <path d="M265 194H294" fill="none" stroke="#54716f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M529 194H558" fill="none" stroke="#54716f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M793 194H822" fill="none" stroke="#54716f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="39" y="326" fill="#607077" font-family="Arial, sans-serif" font-size="13">Other features compare rare catchwords, ordered phrases, meaning codes, five-verse windows, or clause roles.</text>
+</svg>

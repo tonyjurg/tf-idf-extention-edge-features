@@ -7,7 +7,7 @@ These documents describe the Text-Fabric features built on TF-IDF in this reposi
 | Document | Contents |
 |---|---|
 | [Getting started](docs/getting_started.md) | requirements, run order, loading |
-| [Methodology](docs/methodology.md) | how the weights and similarities are calculated |
+| [How the features are calculated](docs/methodology.md) | illustrated, step-by-step mathematics, worked Gospel examples, and research sources |
 | [Usage](docs/usage.md) | querying the features, choosing the right one |
 | [Validation and limitations](docs/validation.md) | what has been checked, what has not |
 
