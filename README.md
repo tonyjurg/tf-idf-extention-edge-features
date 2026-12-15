@@ -2,6 +2,12 @@
 
 These documents describe Text-Fabric features built on TF-IDF and an experimental Greek-lemma Word2Vec model. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
 
+## Explore in Passage Navigator
+
+[![Passage Navigator logo](docs/images/passage_navigator_logo.svg)](https://tonyjurg.github.io/N1904-Passage-Navigator/)
+
+The [N1904 Passage Navigator](https://tonyjurg.github.io/N1904-Passage-Navigator/) lets you explore these similarity links in a browser. Choose one feature or combine several, follow related verses, and read the Greek text alongside the Berean Standard Bible. The [application source](https://github.com/tonyjurg/N1904-Passage-Navigator) is available separately.
+
 ## Guides
 
 | Document | Contents |
