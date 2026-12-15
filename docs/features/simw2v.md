@@ -1,6 +1,6 @@
 # simw2v: Greek Word2Vec verse similarity (experimental)
 
-[Back to feature index](README.md) · [Full mathematical explanation](../methodology.md#simw2v-and-simw2vnovel-learned-greek-lemma-context-experimental)
+[Back to feature catalogue](index.md) · [Full mathematical explanation](../methodology.md#simw2v-and-simw2vnovel-learned-greek-lemma-context-experimental)
 
 | | |
 |---|---|

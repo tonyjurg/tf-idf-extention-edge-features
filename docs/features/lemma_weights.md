@@ -1,6 +1,6 @@
 # lemdf, lemidf and lemtfidf
 
-[Back to overview](../README.md)
+[Back to feature catalogue](index.md)
 
 The foundation: how rare each lemma is, and how much it characterises its verse.
 

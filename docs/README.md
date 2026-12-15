@@ -15,7 +15,7 @@ These documents describe Text-Fabric features built on TF-IDF and an experimenta
 
 ## Features
 
-Each feature has its own page; see also the [feature overview](features/README.md).
+Each feature has its own page; see also the [feature catalogue](features/index.md).
 
 | Feature | Kind | Finds or describes | Notebook |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # simlex: shared vocabulary
 
-[Back to overview](../README.md)
+[Back to feature catalogue](index.md)
 
 Links each verse to the verses with the most similar lemma weights.
 

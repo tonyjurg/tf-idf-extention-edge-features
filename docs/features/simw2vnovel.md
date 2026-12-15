@@ -1,6 +1,6 @@
 # simw2vnovel: context similarity without shared represented lemmas (experimental)
 
-[Back to feature index](README.md) · [Full mathematical explanation](../methodology.md#simw2v-and-simw2vnovel-learned-greek-lemma-context-experimental)
+[Back to feature catalogue](index.md) · [Full mathematical explanation](../methodology.md#simw2v-and-simw2vnovel-learned-greek-lemma-context-experimental)
 
 This uses the **same Word2Vec verse cosine** as [`simw2v`](simw2v.md). It retains up to five outgoing targets per verse with cosine at least 0.60 and **no shared retained, represented content lemma**. Each score is stored as a rounded integer multiplied by 1,000,000.
 

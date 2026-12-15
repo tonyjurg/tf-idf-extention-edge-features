@@ -2,7 +2,7 @@
 
 Feature group | Feature type | Data type | Available for node types | Feature status
 ---  | --- | --- | --- | ---
-[`statistic`](README.md#feature-group-statistic) | `Node` | `str` | `verse` | [⚠️](featurestatus.md#Caution "Caution")
+[`statistic`](index.md#word-and-verse-descriptors) | `Node` | `str` | `verse` | [⚠️](featurestatus.md#Caution "Caution")
 
 ## Feature short description
 

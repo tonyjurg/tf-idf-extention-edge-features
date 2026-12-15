@@ -2,7 +2,7 @@
 
 Feature group | Feature type | Data type | Available for node types | Feature status
 ---  | --- | --- | --- | ---
-[`statistic`](README.md#feature-group-statistic) | `Node` | `int` | `word` | [✅](featurestatus.md#Trustworthy "Trustworthy")
+[`statistic`](index.md#word-and-verse-descriptors) | `Node` | `int` | `word` | [✅](featurestatus.md#Trustworthy "Trustworthy")
 
 ## Feature short description
 

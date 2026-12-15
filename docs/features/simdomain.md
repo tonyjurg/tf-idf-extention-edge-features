@@ -2,7 +2,7 @@
 
 Feature group | Feature type | Data type | Available for node types | Feature status
 ---  | --- | --- | --- | ---
-[`related passages`](README.md#feature-group-related-passages) | `Edge` | `int` | `verse` | [❓](featurestatus.md#Unknown "Unknown")
+[`related passages`](index.md#related-passage-links) | `Edge` | `int` | `verse` | [❓](featurestatus.md#Unknown "Unknown")
 
 ## Feature short description
 
