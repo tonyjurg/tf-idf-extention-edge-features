@@ -1,6 +1,6 @@
 # Related-passage features for the N1904 Greek New Testament
 
-These documents describe the Text-Fabric features built on TF-IDF in this repository. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
+These documents describe Text-Fabric features built on TF-IDF and an experimental Greek-lemma Word2Vec model. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
 
 ## Guides
 

@@ -32,3 +32,5 @@ Feature name | Data type | Available on node | Feature type | Description
 [simbook](simbook.md) | `int` | `book` | Edge | Similarity between two books.
 [bestcross](bestcross.md) | `int` | `verse` | Edge | Links a verse to the most similar verse in another book.
 [bestcrossref](bestcrossref.md) | `str` | `verse` | Node | Reference of the most similar verse in another book.
+[simw2v](simw2v.md) | `int` | `verse` | Edge | Experimental cosine similarity of Greek Word2Vec verse vectors.
+[simw2vnovel](simw2vnovel.md) | `int` | `verse` | Edge | Experimental Word2Vec links without shared represented content lemmas.
