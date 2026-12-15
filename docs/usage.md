@@ -1,6 +1,6 @@
 # Usage
 
-[Back to overview](README.md) · [How to load](getting_started.md#loading-the-features)
+[Back to overview](index.md) · [Feature catalogue](features/index.md) · [How to load](getting_started.md#loading-the-features)
 
 ## Which feature should I use?
 

@@ -1,0 +1,18 @@
+remote_theme: pages-themes/minimal@v0.2.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+title: N1904 related-passage features
+description: Text-Fabric features for exploring connections in the Greek New Testament.
+url: https://tonyjurg.github.io
+baseurl: /tf-idf-extention-edge-features
+show_downloads: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

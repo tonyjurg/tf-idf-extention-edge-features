@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/features-logo.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="{{ '/' | relative_url }}">N1904 features</a></h1>
+        <a href="{{ '/' | relative_url }}" aria-label="Documentation overview">
+          <img class="site-logo" src="{{ '/assets/images/features-logo.svg' | relative_url }}" alt="N1904 features logo">
+        </a>
+        <p><small>{{ site.description }}</small></p>
+        <nav class="site-nav" aria-label="Documentation">
+          <a href="{{ '/' | relative_url }}">Overview</a>
+          <a href="{{ '/features/' | relative_url }}">Feature catalogue</a>
+          <a href="{{ '/methodology.html' | relative_url }}">How the features work</a>
+          <a href="{{ '/getting_started.html' | relative_url }}">Getting started</a>
+          <a href="{{ '/usage.html' | relative_url }}">Using the features</a>
+          <a href="{{ '/validation.html' | relative_url }}">Validation and limits</a>
+          <a href="https://tonyjurg.github.io/N1904-Passage-Navigator/">Passage Navigator</a>
+          <a href="https://github.com/tonyjurg/tf-idf-extention-edge-features">GitHub repository</a>
+        </nav>
+      </header>
+
+      <section>
+        {{ content }}
+      </section>
+
+      <footer>
+        <a class="project-credit" href="https://www.tj-engineering.nl/">
+          <img src="{{ '/assets/tje-black.png' | relative_url }}" width="40" height="40" alt="">
+          <span>a TJ Engineering project</span>
+        </a>
+        <p><small>Hosted on GitHub Pages &mdash; <a href="https://github.com/pages-themes/minimal">Minimal theme</a></small></p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # Related-passage features for the N1904 Greek New Testament
 
+[Site overview](index.md) · [Feature catalogue](features/index.md)
+
 These documents describe Text-Fabric features built on TF-IDF and an experimental Greek-lemma Word2Vec model. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
 
 ## Guides
@@ -29,6 +31,7 @@ Each feature has its own page; see also the [feature overview](features/README.m
 | [keywords](features/keywords.md) | node, verse | distinctive lemmas of a verse | `09_node_keywords` |
 | [bestcross](features/bestcross.md), [bestcrossref](features/bestcrossref.md) | edge and node, verse | best match in another book | `10_edge_bestcross` |
 | [cluster](features/cluster.md), [clusterterms](features/clusterterms.md) | node, verse | thematic groups (experimental) | `11_node_cluster` |
+| [simw2v](features/simw2v.md), [simw2vnovel](features/simw2vnovel.md) | edge, verse | learned Greek-lemma context similarity (experimental) | `scripts/build_word2vec_edges.py` |
 
 ## How the notebooks depend on each other
 

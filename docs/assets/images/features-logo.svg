@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">N1904 related-passage features</title>
+  <circle cx="120" cy="120" r="116" fill="#e9e4d7" stroke="#cfc5ac" stroke-width="2"/>
+  <path d="M42 166h156" stroke="#8a8068" stroke-width="2"/>
+  <text x="120" y="116" text-anchor="middle" fill="#172b32" font-family="Georgia, serif" font-size="84" font-weight="bold">TF</text>
+  <text x="120" y="156" text-anchor="middle" fill="#172b32" font-family="Georgia, serif" font-size="35" font-weight="bold" letter-spacing="3">IDF</text>
+  <text x="120" y="190" text-anchor="middle" fill="#5a5a52" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">N1904</text>
+</svg>

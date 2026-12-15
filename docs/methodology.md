@@ -1,6 +1,6 @@
 # How the related-passage features are calculated
 
-[Back to the documentation overview](README.md) · [Feature index](features/README.md) · [Validation and limitations](validation.md)
+[Back to the documentation overview](index.md) · [Feature catalogue](features/index.md) · [Validation and limitations](validation.md)
 
 This guide explains the **implemented calculations**, using the default parameters in notebooks `01`–`11` and the experimental Word2Vec builder. A link is a way to find a passage worth reading. It is not a probability that two passages have the same meaning, quote one another, or share an author.
 

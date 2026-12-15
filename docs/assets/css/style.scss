@@ -1,0 +1,32 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+@media screen and (min-width: 961px) {
+  .wrapper { width: 1030px; }
+  header, footer { width: 250px; }
+  section { width: 690px; }
+}
+
+.site-logo {
+  display: block;
+  width: 205px;
+  height: 205px;
+  max-width: 100%;
+  margin: 15px 0 12px;
+}
+
+.site-nav { margin: 18px 0 24px; }
+.site-nav a { display: block; margin: 3px 0; }
+.site-nav a + a { margin-top: 5px; }
+.project-credit { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.project-credit img { flex-shrink: 0; }
+section table { display: block; max-width: 100%; overflow-x: auto; }
+section img { max-width: 100%; height: auto; }
+
+@media screen and (max-width: 960px) {
+  .site-logo { width: 120px; height: 120px; margin: 12px 0; }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 7px 15px; }
+  .site-nav a, .site-nav a + a { margin: 0; }
+}

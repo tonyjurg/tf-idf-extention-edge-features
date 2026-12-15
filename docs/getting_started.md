@@ -1,6 +1,6 @@
 # Getting started
 
-[Back to overview](README.md)
+[Back to overview](index.md) · [Feature catalogue](features/index.md)
 
 ## Requirements
 
