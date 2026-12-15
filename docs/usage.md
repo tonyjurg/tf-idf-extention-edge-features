@@ -13,6 +13,8 @@
 | Is there a parallel story or argument? | `simwindow` |
 | Who else does this to that? | `clausepar` |
 | What is the closest verse in another book? | `bestcross` |
+| Which verses have similar learned Greek-lemma context profiles? | `simw2v` (experimental) |
+| Which such verses use no shared represented content lemmas? | `simw2vnovel` (experimental; inspect by hand) |
 
 ## Following edges
 
@@ -37,7 +39,7 @@ Use `.b()` for `rarelemma`, `sharedphrase`, `simwindow`, `clausepar` and `simboo
 
 ## Combining features
 
-A link found by several independent methods is worth a closer look.
+A link found by several methods is worth a closer look, but the methods are often correlated. In particular, `simw2vnovel` is filtered from the same verse vectors as `simw2v`; neither is independent evidence from the other.
 
 ```python
 def neighbours(edge, node):

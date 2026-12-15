@@ -2,7 +2,7 @@
 
 [Back to the documentation overview](README.md) · [Feature index](features/README.md) · [Validation and limitations](validation.md)
 
-This guide explains the **implemented calculations**, using the default parameters in notebooks `01`–`11`. A link is a way to find a passage worth reading. It is not a probability that two passages have the same meaning, quote one another, or share an author.
+This guide explains the **implemented calculations**, using the default parameters in notebooks `01`–`11` and the experimental Word2Vec builder. A link is a way to find a passage worth reading. It is not a probability that two passages have the same meaning, quote one another, or share an author.
 
 ![Diagram: Greek verses become lemma weights, then comparison scores and passage links](images/feature_pipeline.svg)
 
@@ -73,6 +73,20 @@ This substitutes the N1904 `ln` (Louw–Nida) codes for lemmas. If a retained wo
 
 For example, a word annotated with two codes contributes **0.5 to each**, rather than a full count to both. Matthew 3:3 → Mark 1:3 scores about **0.874** on this feature. Shared codes can retrieve related vocabulary even when exact lemmas differ, but the code treats all listed senses as possible: it does not decide which sense is intended in context. The codes come from the corpus annotation and ultimately the Louw–Nida semantic-domain tradition. See [`simdomain`](features/simdomain.md).
 
+### `simw2v` and `simw2vnovel`: learned Greek-lemma context (experimental)
+
+The [Word2Vec builder](../scripts/build_word2vec_edges.py) trains a **new model on N1904 Greek lemmas**, not on the English glosses and not on a pretrained English model. Each verse is a training sentence. Skip-gram learns a 64-dimensional vector $e(t)$ for each lemma occurring at least three times, by trying to predict nearby lemmas in a five-word window (40 epochs, five negative samples, one worker, fixed seed). Articles and other frequent Greek words remain in the *training context*. In the later verse comparison, only words with `lemidf` and non-`proper` `typems` contribute. A verse needs at least three such in-vocabulary tokens.
+
+For eligible verse $v$, add one vector per occurrence, weighted by the existing verse-corpus IDF:
+
+$$z_v=\sum_{t\in v}\mathrm{idf}(t)e(t).$$
+
+First normalize $z_v$ to unit length: $\tilde z_v=z_v/\lVert z_v\rVert$. Let $u$ be the leading singular-vector direction across all eligible normalized verse vectors. Remove that shared background direction and normalize again: $p_v=\tilde z_v-(\tilde z_v\cdot u)u$, then $\hat p_v=p_v/\lVert p_v\rVert$. The edge score is the cosine $\hat p_a\cdot\hat p_b$; its **cosine distance** is $1-\hat p_a\cdot\hat p_b$. Removing the common component follows the general weighted-embedding approach of Arora, Liang, and Ma, though our IDF weights are different from their smooth-inverse-frequency weights.
+
+`simw2v` keeps at most **ten outgoing** verses scoring at least **0.60**. `simw2vnovel` keeps at most **five outgoing** verses above the same threshold whose represented content-lemma sets have **no lemma in common**. A rare lemma omitted by Word2Vec's three-occurrence cutoff may still be shared, so “novel” is a retrieval label, not a proof of different wording. For example, Matthew 3:3 → Mark 1:3 scores about **0.962** on `simw2v`; Luke 8:23 → Acts 27:30 is a lower-scoring example of the second kind. The two features are correlated: `simw2vnovel` is a filtered view of `simw2v`'s underlying score. See [`simw2v`](features/simw2v.md), [`simw2vnovel`](features/simw2vnovel.md), and the [validation notes](validation.md).
+
+The model has only about 138,000 Greek word tokens to learn from. A single static vector also conflates a lemma's different senses. Similar contexts, recurrent genre formulas, and nearby passages can score highly without expressing the same thought. Treat these links as candidate reading paths, especially the no-shared-lemma ones.
+
 ### `simwindow`: similar five-verse passages
 
 Starting at every possible verse within each book, the notebook takes a window of up to **five consecutive verses**. It sums $\mathrm{idf}(t)$ for every retained occurrence of lemma $t$ in that window, L2-normalizes the resulting vector, and compares windows by cosine. Links need at least **four distinct shared lemmas** and a score of at least **0.28**. Overlapping windows in the same book are excluded; a greedy pass keeps the best representative among near-duplicate window pairs. An edge connects the **first verse** of each window, not the whole range as a Text-Fabric node.
@@ -112,7 +126,7 @@ The same source verse, **Matthew 3:3**, gives different kinds of evidence for it
 | `sharedphrase` | 53.694 | They share several ordered retained-lemma sequences. |
 | `simdomain` | 0.874 | Their annotated meaning-code profiles are close. |
 
-These are **not four independent confirmations**. They partly reuse the same words and annotations. In particular, `rarelemma` and `sharedphrase` are sums of IDF and can exceed 1; `simlex`, `simdomain`, `simwindow`, `simbook`, and `bestcross` are cosine scores between 0 and 1. Do not rank or average raw values from different feature types without an explicit normalization rule. The [Passage Navigator](https://github.com/tonyjurg/N1904-Passage-Navigator) normalizes each selected feature against its strongest current link before weighting; that blend is a browsing aid, not a corpus-wide probability.
+These are **not four independent confirmations**. They partly reuse the same words and annotations. In particular, `rarelemma` and `sharedphrase` are sums of IDF and can exceed 1; `simlex`, `simdomain`, `simwindow`, `simbook`, `bestcross`, `simw2v`, and `simw2vnovel` store cosine scores between 0 and 1. Do not rank or average raw values from different feature types without an explicit normalization rule. The [Passage Navigator](https://github.com/tonyjurg/N1904-Passage-Navigator) normalizes each selected feature against its strongest current link before weighting; that blend is a browsing aid, not a corpus-wide probability.
 
 All fractional scores are stored in Text-Fabric as **rounded integers multiplied by 1,000,000**. For example, a stored `simlex` value of `853000` means about `0.853`. A `rarelemma` value of `8594004` means about `8.594004`; its larger number does not make it “stronger” than a cosine of 0.853. Missing edges can result from thresholds and top-match limits rather than complete dissimilarity. For details of which pairs were retained, consult each feature page and the [validation notes](validation.md).
 
@@ -127,5 +141,9 @@ The following sources support the **general methods**. The particular thresholds
 - Johannes P. Louw and Eugene A. Nida, [*Greek-English Lexicon of the New Testament Based on Semantic Domains*](https://books.google.com/books/about/Greek_English_Lexicon_of_the_New_Testame.html?id=yPomAQAAIAAJ), United Bible Societies, 1988. Background for grouping lexical senses by semantic domain; the implementation reads the N1904 `ln` codes.
 - Vincent D. Blondel et al., [“Fast unfolding of communities in large networks”](https://arxiv.org/abs/0803.0476), *Journal of Statistical Mechanics*, 2008, P10008. Louvain community detection used for the experimental clusters.
 - Santo Fortunato and Marc Barthélemy, [“Resolution limit in community detection”](https://doi.org/10.1073/pnas.0605965104), *PNAS* 104(1), 2007, 36–41. A reason to treat modularity-based groups and their labels cautiously.
+- Tomas Mikolov et al., [“Efficient Estimation of Word Representations in Vector Space”](https://arxiv.org/abs/1301.3781), 2013. Original CBOW and skip-gram Word2Vec architectures.
+- Sanjeev Arora, Yingyu Liang, and Tengyu Ma, [“A Simple but Tough-to-Beat Baseline for Sentence Embeddings”](https://mlanthology.org/iclr/2017/arora2017iclr-simple/), ICLR 2017. Weighted word-vector averaging and removal of a common principal component; our weights differ.
+- [Gensim Word2Vec documentation](https://radimrehurek.com/gensim/models/word2vec.html). Describes the training parameters and reproducibility conditions used here.
+- [“AGREE: a new benchmark for the evaluation of distributional semantic models of ancient Greek”](https://academic.oup.com/dsh/article/39/1/373/7542408), *Digital Scholarship in the Humanities* 39(1), 2024. Illustrates evaluation of ancient-Greek embeddings and notes that static Word2Vec vectors conflate a word's senses. Its larger training corpus is not the N1904 corpus used here.
 
 The feature files are Text-Fabric **node features** and **edge features**, as described in the [Text-Fabric data model](https://annotation.github.io/text-fabric/tf/about/datamodel.html). A node feature attaches a value to a word or verse; an edge feature attaches a valued link between nodes.

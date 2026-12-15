@@ -4,7 +4,19 @@
 
 ## How the code was tested
 
-All eleven notebooks were run on the real N1904 data files, using a small stand-in for the Text-Fabric interface because Text-Fabric was not available. The calculations ran. **Loading and saving with real Text-Fabric are untested.**
+All eleven original notebooks were run on the real N1904 data files, using a small stand-in for the Text-Fabric interface because Text-Fabric was not available at that time. The calculations ran. **Loading and saving from those notebooks have not all been tested with real Text-Fabric.** The new Word2Vec builder was run separately with Text-Fabric 11.3.0 and Gensim 4.4.0; both generated edge files were saved and reloaded successfully.
+
+## Experimental Greek Word2Vec links
+
+The model was trained on the **Greek lemma sequence**, not on the English gloss feature. With the default settings it learned vectors for **2,638 lemmas** from 7,944 verses. **7,891 verses** had at least three eligible represented content tokens. The saved files contain **43,502 `simw2v` edges** and **1,128 `simw2vnovel` edges**. Reloading through Text-Fabric confirmed the Matthew 3:3 → Mark 1:3 value **0.961815** and the maximum `simw2v` outgoing degree of ten.
+
+| Source | Target | Feature | Approximate score | Reading note |
+|---|---|---|---:|---|
+| Matthew 3:3 | Mark 1:3 | `simw2v` | 0.962 | Known near-parallel. |
+| Romans 1:17 | Philippians 3:9 | `simw2v` | 0.807 | Shared righteousness and faith vocabulary. |
+| Luke 8:23 | Acts 27:30 | `simw2vnovel` | 0.724 | Both are in sailing scenes; this is a possible browsing link, not an established textual parallel. |
+
+The two features reuse one trained model, so their scores are not independent evidence. These samples are only a smoke test. There is **no precision/recall estimate, cross-reference benchmark, expert annotation, or test of stability across training seeds**. In particular, a high cosine does not imply quotation or theological equivalence. The corpus is small for training Word2Vec, and one lemma vector merges different senses.
 
 ## Known case: Isaiah 40:3 in the Gospels
 
@@ -34,11 +46,11 @@ The `simwindow` cut-off (0.28) was chosen with the last case in mind, so that ca
 
 - No precision or recall measurement against a reference set of cross-references or synopsis tables.
 - No systematic tuning of thresholds.
-- No manual review of the links beyond the examples in these documents.
+- No systematic manual review of the links beyond the examples in these documents.
 
 ## General limitations
 
-- A high score means shared vocabulary or meaning codes. It does not show quotation, dependence or direction of borrowing.
+- A high score reflects the feature's particular evidence: shared vocabulary, meaning codes, or a learned Greek-lemma context profile. It does not show quotation, dependence or direction of borrowing.
 - Links are limited to the New Testament. Two verses may be related only through a source outside it.
 - Short verses can score high on very little material.
 - Verse boundaries are editorial and can split a unit.

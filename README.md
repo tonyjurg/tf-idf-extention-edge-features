@@ -1,6 +1,6 @@
 # Related-passage features for the N1904 Greek New Testament
 
-These documents describe the Text-Fabric features built on TF-IDF in this repository. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
+These documents describe Text-Fabric features built on TF-IDF and an experimental Greek-lemma Word2Vec model. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
 
 ## Guides
 
@@ -13,7 +13,7 @@ These documents describe the Text-Fabric features built on TF-IDF in this reposi
 
 ## Features
 
-| Feature | Kind | Finds or describes | Notebook |
+| Feature | Kind | Finds or describes | Generator |
 |---|---|---|---|
 | [tfidf, tfidfns](docs/features/tfidf.md) | word | distinctive word forms per book | `create_tfidf_features` |
 | [lemdf, lemidf, lemtfidf](docs/features/lemma_weights.md) | word | distinctive lemmas per verse | `01_foundation_lemma_tfidf` |
@@ -27,6 +27,7 @@ These documents describe the Text-Fabric features built on TF-IDF in this reposi
 | [keywords](docs/features/keywords.md) | node, verse | distinctive lemmas of a verse | `09_node_keywords` |
 | [bestcross, bestcrossref](docs/features/bestcross.md) | edge and node, verse | best match in another book | `10_edge_bestcross` |
 | [cluster, clusterterms](docs/features/cluster.md) | node, verse | thematic groups (experimental) | `11_node_cluster` |
+| [simw2v, simw2vnovel](docs/features/simw2v.md) | edge, verse | learned Greek-lemma context similarity (experimental) | `scripts/build_word2vec_edges.py` |
 
 ## How the notebooks depend on each other
 
@@ -43,6 +44,7 @@ flowchart LR
     F --> I[10 bestcross]
     A --> J[11 cluster]
     F --> J
+    F --> W[Word2Vec Greek-lemma edges]
     T[existing tfidfns] --> K[08 simbook]
 ```
 
