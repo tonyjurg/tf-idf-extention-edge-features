@@ -1,3 +1,5 @@
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)   [![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)  ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/tonyjurg/tf-idf-extention-edge-features) 
+
 # Related-passage features for the N1904 Greek New Testament
 
 These documents describe Text-Fabric features built on TF-IDF and an experimental Greek-lemma Word2Vec model. The aim is to find related locations in the Nestle 1904 Greek New Testament ([CenterBLC/N1904](https://github.com/CenterBLC/N1904), version 1.0.0).
