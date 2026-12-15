@@ -6,6 +6,8 @@
 @media screen and (min-width: 961px) {
   .wrapper { width: 1030px; }
   header, footer { width: 250px; }
+  header { position: static; float: left; }
+  footer { position: static; float: left; clear: left; margin-top: 12px; }
   section { width: 690px; }
 }
 
