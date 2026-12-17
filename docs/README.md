@@ -17,11 +17,12 @@ These documents describe Text-Fabric features built on TF-IDF and an experimenta
 
 Each feature has its own page; see also the [feature catalogue](features/index.md).
 
-| Feature | Kind | Finds or describes | Notebook |
+| Feature | Kind | Finds or describes | Generator |
 |---|---|---|---|
 | [tfidf](features/tfidf.md), [tfidfns](features/tfidfns.md) | word | distinctive word forms per book | `create_tfidf_features` |
 | [lemdf](features/lemdf.md), [lemidf](features/lemidf.md), [lemtfidf](features/lemtfidf.md) | word | distinctive lemmas per verse | `01_foundation_lemma_tfidf` |
 | [simlex](features/simlex.md) | edge, verse | shared vocabulary | `02_edge_simlex` |
+| [simlev](features/simlev.md) | edge, verse | TF-IDF and ordered-lemma edit similarity (experimental) | `scripts/build_levenshtein_tfidf_edges.py` |
 | [rarelemma](features/rarelemma.md) | edge, verse | rare-word catchwords | `03_edge_rarelemma` |
 | [sharedphrase](features/sharedphrase.md) | edge, verse | shared lemma sequences | `04_edge_sharedphrase` |
 | [simdomain](features/simdomain.md) | edge, verse | shared Louw-Nida meanings | `05_edge_simdomain` |
@@ -39,6 +40,7 @@ Each feature has its own page; see also the [feature catalogue](features/index.m
 flowchart LR
     N[N1904] --> F[01 foundation]
     F --> A[02 simlex]
+    F --> V[simlev TF-IDF + Levenshtein]
     F --> B[03 rarelemma]
     F --> C[04 sharedphrase]
     F --> D[05 simdomain]

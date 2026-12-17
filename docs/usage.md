@@ -7,6 +7,7 @@
 | Question | Feature |
 |---|---|
 | Which verses use much the same words? | `simlex` |
+| Which verses also preserve a similar order of content lemmas? | `simlev` (experimental) |
 | Is an unusual word picked up elsewhere? | `rarelemma` |
 | Is this wording quoted or formulaic? | `sharedphrase` |
 | Where is a similar idea expressed differently? | `simdomain` |
@@ -35,7 +36,7 @@ for other, value in sorted(E.simlex.b(verse), key=lambda x: -x[1])[:5]:
 | `E.name.t(n)` | links stored pointing to `n` |
 | `E.name.b(n)` | both |
 
-Use `.b()` for `rarelemma`, `sharedphrase`, `simwindow`, `clausepar` and `simbook`, which store each pair only once.
+Use `.b()` for `rarelemma`, `sharedphrase`, `simwindow`, `clausepar` and `simbook`, which store each pair only once. `simlev` keeps a separate top ten for each source, so `.b()` is also useful there when you want incoming links.
 
 ## Combining features
 

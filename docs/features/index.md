@@ -28,6 +28,7 @@ The [lemma weight guide](lemma_weights.md) explains how `lemdf`, `lemidf`, and `
 | Feature | What it compares |
 |---|---|
 | [simlex](simlex.md) | Verse vocabulary weighted by lemma TF-IDF. |
+| [simlev](simlev.md) | Experimental blend of lemma TF-IDF and ordered-lemma edit similarity. |
 | [rarelemma](rarelemma.md) | Shared uncommon lemmas. |
 | [sharedphrase](sharedphrase.md) | Ordered lemma sequences. |
 | [simdomain](simdomain.md) | Louw–Nida meaning domains. |

@@ -51,6 +51,18 @@ For a two-lemma toy example, the unit vectors $(0.8,0.6)$ and $(0.6,0.8)$ have c
 
 For example, Matthew 3:3 → Mark 1:3 scores about **0.853**; Matthew 3:3 → John 1:23 scores about **0.597**. Both recall the wilderness voice, but their retained lemma profiles differ. See [the `simlex` feature](features/simlex.md).
 
+### `simlev`: TF-IDF plus ordered-lemma edit similarity (experimental)
+
+The [`simlev` generator](../scripts/build_levenshtein_tfidf_edges.py) starts with the same `lemtfidf` word weights as `simlex`. It also keeps the **sequence** of retained Greek lemmas in each verse, including repeated lemmas. Articles, conjunctions, prepositions, and interjections have no foundation weight and are absent from this sequence. The TF-IDF vector is renormalized after converting its stored integers back to decimals.
+
+For two verses, let `c` be their TF-IDF cosine. Token-level **Levenshtein distance** `d` is the minimum number of lemma insertions, deletions, or substitutions needed to change one retained sequence into the other. If their sequence lengths are `m` and `n`, define order-sensitive similarity `e = 1 - d / max(m,n)`. Identical sequences have `e=1`. For a three-lemma sequence compared with the same sequence plus one lemma, `d=1` and `e=0.75`.
+
+The combined score is the **geometric mean** `s = sqrt(c × e)`, saved as a rounded integer `10^6 s`. For example, a cosine of 0.80 and an edit similarity of 0.75 give `s ≈ 0.775`. Both components must be substantial for the combined score to be high. Unlike character-level distance, a different inflection of the same Greek lemma is treated as the same token.
+
+For efficiency, each verse first retrieves candidates through a lemma index. Terms present in more than **1,200** eligible verses do not create candidates, though all shared weighted lemmas contribute to a retrieved pair's cosine. A verse needs at least **four** retained tokens; a pair needs **two** distinct shared lemmas and cosine **0.20**. Only the **100** best cosine candidates per source receive the edit calculation. An edge needs edit similarity **0.30** and combined score **0.40**; the top **ten outgoing** links are kept. Retrieval is therefore approximate, and a missing edge does not prove that two verses are unrelated.
+
+Matthew 3:3 links to Luke 3:4 (**0.796**), Mark 1:3 (**0.730**), and John 1:23 (**0.432**). The feature is for close lexical parallels, not synonym-based paraphrases. See [the feature page](features/simlev.md) and [validation notes](validation.md).
+
 ### `rarelemma`: an uncommon catchword
 
 A lemma is eligible when it occurs in **2–10 verses**. A lemma in just one verse cannot connect a pair. For verses $a$ and $b$, let $R(a,b)$ be their distinct shared eligible lemmas:
@@ -144,6 +156,7 @@ The following sources support the **general methods**. The particular thresholds
 - Tomas Mikolov et al., [“Efficient Estimation of Word Representations in Vector Space”](https://arxiv.org/abs/1301.3781), 2013. Original CBOW and skip-gram Word2Vec architectures.
 - Sanjeev Arora, Yingyu Liang, and Tengyu Ma, [“A Simple but Tough-to-Beat Baseline for Sentence Embeddings”](https://mlanthology.org/iclr/2017/arora2017iclr-simple/), ICLR 2017. Weighted word-vector averaging and removal of a common principal component; our weights differ.
 - [Gensim Word2Vec documentation](https://radimrehurek.com/gensim/models/word2vec.html). Describes the training parameters and reproducibility conditions used here.
+- W. Th. van Peursen and Eep Talstra, [“Computer-Assisted Analysis of Parallel Texts in the Bible”](https://doi.org/10.1163/15685337X167855), *Vetus Testamentum* 57 (2007), 45–72. Supports systematic description of textual agreements before interpretation; `simlev` does not reproduce their algorithm.
 - [“AGREE: a new benchmark for the evaluation of distributional semantic models of ancient Greek”](https://academic.oup.com/dsh/article/39/1/373/7542408), *Digital Scholarship in the Humanities* 39(1), 2024. Illustrates evaluation of ancient-Greek embeddings and notes that static Word2Vec vectors conflate a word's senses. Its larger training corpus is not the N1904 corpus used here.
 
 The feature files are Text-Fabric **node features** and **edge features**, as described in the [Text-Fabric data model](https://annotation.github.io/text-fabric/tf/about/datamodel.html). A node feature attaches a value to a word or verse; an edge feature attaches a valued link between nodes.

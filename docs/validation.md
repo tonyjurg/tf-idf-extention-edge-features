@@ -4,7 +4,13 @@
 
 ## How the code was tested
 
-All eleven original notebooks were run on the real N1904 data files, using a small stand-in for the Text-Fabric interface because Text-Fabric was not available at that time. The calculations ran. **Loading and saving from those notebooks have not all been tested with real Text-Fabric.** The new Word2Vec builder was run separately with Text-Fabric 11.3.0 and Gensim 4.4.0; both generated edge files were saved and reloaded successfully.
+All eleven original notebooks were run on the real N1904 data files, using a small stand-in for the Text-Fabric interface because Text-Fabric was not available at that time. The calculations ran. **Loading and saving from those notebooks have not all been tested with real Text-Fabric.** The Word2Vec builder was run separately with Text-Fabric 11.3.0 and Gensim 4.4.0; both generated edge files were saved and reloaded successfully. The `simlev` builder was run on local N1904 core files and its saved edge was reloaded through Text-Fabric.
+
+## Experimental ordered-lemma links (`simlev`)
+
+The generator compared **7,944** N1904 verses; **7,897** had at least four retained content-lemma tokens. It evaluated **5,827,702** candidate pairs for TF-IDF cosine and calculated token-level Levenshtein similarity for **331,522** of them. The saved `simlev.tf` contains **3,450** directed edges from **1,982** source verses. A fresh Text-Fabric load confirmed the same edge count, verse-only endpoints, no self-links, scores from **0.400091 to 1.000000**, and a maximum score of 1.0. Small tests check token edits and show that word order changes the ranking even when two candidates have identical vocabularies.
+
+This is a smoke test with a known Gospel case, not a precision or recall evaluation. The maximum-posting limit and top-100 TF-IDF candidate pool may omit real parallels. Filtering function words can hide distinctions in Greek wording, while repeated formulas can produce high scores without literary dependence. The score is a retrieval aid, not a probability.
 
 ## Experimental Greek Word2Vec links
 
@@ -25,6 +31,7 @@ Scores for links from Matthew 3:3:
 | Feature | Mark 1:3 | Luke 3:4 | John 1:23 |
 |---|---|---|---|
 | `simlex` | 0.853 | 0.845 | 0.597 |
+| `simlev` | 0.730 | 0.796 | 0.432 |
 | `rarelemma` | 8.6 | 8.6 | no link |
 | `sharedphrase` | 53.7 | 65.6 | 39.4 |
 | `simdomain` | 0.874 | 0.833 | 0.528 |

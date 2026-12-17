@@ -28,6 +28,7 @@ The [N1904 Passage Navigator](https://tonyjurg.github.io/N1904-Passage-Navigator
 | [tfidf, tfidfns](docs/features/tfidf.md) | word | distinctive word forms per book | `create_tfidf_features` |
 | [lemdf, lemidf, lemtfidf](docs/features/lemma_weights.md) | word | distinctive lemmas per verse | `01_foundation_lemma_tfidf` |
 | [simlex](docs/features/simlex.md) | edge, verse | shared vocabulary | `02_edge_simlex` |
+| [simlev](docs/features/simlev.md) | edge, verse | TF-IDF and ordered-lemma edit similarity (experimental) | `scripts/build_levenshtein_tfidf_edges.py` |
 | [rarelemma](docs/features/rarelemma.md) | edge, verse | rare-word catchwords | `03_edge_rarelemma` |
 | [sharedphrase](docs/features/sharedphrase.md) | edge, verse | shared lemma sequences | `04_edge_sharedphrase` |
 | [simdomain](docs/features/simdomain.md) | edge, verse | shared Louw-Nida meanings | `05_edge_simdomain` |
@@ -45,6 +46,7 @@ The [N1904 Passage Navigator](https://tonyjurg.github.io/N1904-Passage-Navigator
 flowchart LR
     N[N1904] --> F[01 foundation]
     F --> A[02 simlex]
+    F --> V[simlev TF-IDF + Levenshtein]
     F --> B[03 rarelemma]
     F --> C[04 sharedphrase]
     F --> D[05 simdomain]

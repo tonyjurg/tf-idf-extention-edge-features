@@ -26,6 +26,7 @@ These features point from one location to other, similar locations.
 Feature name | Data type | Available on node | Feature type | Description
 ---|---|---|---|---
 [simlex](simlex.md) | `int` | `verse` | Edge | Links a verse to the verses with the most similar vocabulary.
+[simlev](simlev.md) | `int` | `verse` | Edge | Experimental links combining lemma TF-IDF cosine and ordered-lemma Levenshtein similarity.
 [rarelemma](rarelemma.md) | `int` | `verse` | Edge | Links verses that share at least one uncommon lemma.
 [sharedphrase](sharedphrase.md) | `int` | `verse` | Edge | Links verses that share a sequence of two or three lemmas.
 [simdomain](simdomain.md) | `int` | `verse` | Edge | Links verses whose words belong to similar Louw-Nida meaning categories.
