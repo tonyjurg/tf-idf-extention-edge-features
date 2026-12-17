@@ -1,0 +1,92 @@
+{
+  "repo_notes": [
+    {
+      "content": "This repository produces Text-Fabric node and edge features for the Nestle 1904 Greek New Testament (CenterBLC/N1904 v1.0.0). The goal is related-passage discovery: verse-to-verse, window, clause, and book-level links based on TF-IDF, rare lemmas, shared phrases, Louw-Nida domains, and experimental Word2Vec and clustering. Primary code lives in notebooks/ (numbered pipeline 01–11) and scripts/ (notably build_word2vec_edges.py). Serialized features are in tf/1.0.0/. Human docs and the feature catalogue are in docs/ and published at https://tonyjurg.github.io/tf-idf-extention-edge-features/. Features are consumed by the separate N1904 Passage Navigator app. Emphasize the dependency order (foundation 01 before most edges), the distinction between production features and experimental ones (simw2v, cluster), and that edge scores suggest related passages for inspection—they do not by themselves prove quotation, shared authorship, or identical meaning. Generated data is licensed CC BY 4.0."
+    },
+    {
+      "content": "Key directories: notebooks/ (Jupyter pipeline), scripts/ (standalone Python, especially Word2Vec), tf/1.0.0/ (serialized .tf feature files), docs/ (Jekyll site source and methodology/usage/validation guides). Do not treat the Passage Navigator as part of this repo; it is a separate consumer. Prefer documenting how features are computed and how to load/query them in Text-Fabric over generic repo boilerplate."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "High-level overview of the N1904 Greek New Testament Text-Fabric related-passage feature suite: purpose (finding related locations via TF-IDF and experimental models), architecture (notebooks → tf/1.0.0 features), connection to the N1904 Passage Navigator, and links to setup, usage, pipeline, methodology, and artifacts pages."
+    },
+    {
+      "title": "Getting Started & Requirements",
+      "purpose": "Setup: Python and Text-Fabric requirements, N1904 corpus version 1.0.0 prerequisite, how to obtain or generate the features, notebook execution order from the dependency graph, and loading features into Text-Fabric.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Using the Features & Querying",
+      "purpose": "How to load the generated node and edge features in Text-Fabric, choose the right feature for a research question (simlex vs rarelemma vs simdomain vs simw2v, etc.), and query related passages; point to docs/usage.md and the Passage Navigator as the interactive front end.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Feature Generation Pipeline",
+      "purpose": "Overview of the directed acyclic pipeline: notebooks 01–11 and scripts/build_word2vec_edges.py that compute Text-Fabric node and edge features from N1904; dependency graph (foundation 01 feeds most edges; simlex feeds cluster; existing tfidfns feeds simbook); link to stage pages."
+    },
+    {
+      "title": "Foundation Lemma TF-IDF (01)",
+      "purpose": "Detail 01_foundation_lemma_tfidf.ipynb: part-of-speech filtering (STOP_POS), document-frequency and IDF for lemmas, and generation of lemdf, lemidf, and lemtfidf word features that later edge notebooks consume.",
+      "parent": "Feature Generation Pipeline"
+    },
+    {
+      "title": "Lexical & Phrase Edge Features (02–04)",
+      "purpose": "Notebooks 02–04: verse-to-verse lexical similarity (simlex), rare-word catchwords (rarelemma), and ordered lemma sequences / shared phrases (sharedphrase); inputs from foundation lemma weights and outputs as Text-Fabric edge features.",
+      "parent": "Feature Generation Pipeline"
+    },
+    {
+      "title": "Semantic, Window & Structural Edge Features (05–08, 10)",
+      "purpose": "Notebooks 05–08 and 10: Louw-Nida semantic domain similarity (simdomain), five-verse sliding windows (simwindow), clause parallels with shared verb and subject/object (clausepar), book-level similarity (simbook from existing tfidfns), and cross-book best matches (bestcross, bestcrossref).",
+      "parent": "Feature Generation Pipeline"
+    },
+    {
+      "title": "Node Descriptors & Thematic Clustering (09, 11)",
+      "purpose": "Notebooks 09 and 11 plus book-level word features: verse-level distinctive keywords (keywords), Louvain community partitioning for thematic verse clusters (cluster, clusterterms; experimental), and book-level tfidf / tfidfns word features.",
+      "parent": "Feature Generation Pipeline"
+    },
+    {
+      "title": "Experimental Word2Vec Embeddings (simw2v)",
+      "purpose": "scripts/build_word2vec_edges.py: train Skip-gram Word2Vec on N1904 Greek lemmas, build IDF-weighted verse vectors, optional SVD leading-component removal, and emit simw2v and simw2vnovel edges; mark as experimental and note limitations relative to TF-IDF edges.",
+      "parent": "Feature Generation Pipeline"
+    },
+    {
+      "title": "Methodology & Validation",
+      "purpose": "Overview of mathematical foundations (TF-IDF, cosine similarity, thresholds, scaling), score distributions, validation status, and known limits of the feature suite; link to formula and validation child pages."
+    },
+    {
+      "title": "Mathematical Formulation & Weighting",
+      "purpose": "Formulas for smoothed IDF, L2-normalized TF-IDF vectors, cosine similarity and thresholds, integer scaling (e.g. 1_000_000), and graph partitioning used for clusters; align with docs/methodology.md and notebook implementations.",
+      "parent": "Methodology & Validation"
+    },
+    {
+      "title": "Validation, Distributions & Limitations",
+      "purpose": "What has been checked vs not, known limitations, experimental status of simw2v and cluster, and score distribution behavior across features; align with docs/validation.md. Stress that similarity scores support exploration, not automatic claims of quotation or identity of meaning.",
+      "parent": "Methodology & Validation"
+    },
+    {
+      "title": "Data Artifacts & Documentation Site",
+      "purpose": "Overview of serialized Text-Fabric data in tf/1.0.0/, the Jekyll GitHub Pages site under docs/, feature catalogue, and light repository governance."
+    },
+    {
+      "title": "Text-Fabric Feature Files (tf/1.0.0)",
+      "purpose": "Catalog and structure of the .tf node and edge feature files in tf/1.0.0/: metadata headers, value types, naming, and CC BY 4.0 licensing of the generated data.",
+      "parent": "Data Artifacts & Documentation Site"
+    },
+    {
+      "title": "Jekyll Documentation Site & Feature Catalogue",
+      "purpose": "Architecture of the GitHub Pages site in docs/: _config.yml, layouts, Sass (style.scss), feature catalogue pages under docs/features/, and how they map to the generated TF features.",
+      "parent": "Data Artifacts & Documentation Site"
+    },
+    {
+      "title": "Repository Governance & Issue Templates",
+      "purpose": "Contributor workflow, CODEOWNERS if present, and GitHub issue templates for bugs and feature requests under .github/.",
+      "parent": "Data Artifacts & Documentation Site"
+    },
+    {
+      "title": "Glossary",
+      "purpose": "Definitions of project-specific and domain terms with pointers into the code: N1904, Text-Fabric, lemma, STOP_POS, Louw-Nida, TF-IDF, SCALE, simlex, rarelemma, sharedphrase, simdomain, simwindow, clausepar, simbook, keywords, bestcross, cluster, simw2v, and related concepts."
+    }
+  ]
+}
