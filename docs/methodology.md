@@ -53,7 +53,7 @@ For example, Matthew 3:3 → Mark 1:3 scores about **0.853**; Matthew 3:3 → Jo
 
 ### `simlev`: TF-IDF plus ordered-lemma edit similarity (experimental)
 
-The [`simlev` generator](../scripts/build_levenshtein_tfidf_edges.py) starts with the same `lemtfidf` word weights as `simlex`. It also keeps the **sequence** of retained Greek lemmas in each verse, including repeated lemmas. Articles, conjunctions, prepositions, and interjections have no foundation weight and are absent from this sequence. The TF-IDF vector is renormalized after converting its stored integers back to decimals.
+The [`simlev` generator](https://github.com/tonyjurg/tf-idf-extention-edge-features/blob/main/scripts/build_levenshtein_tfidf_edges.py) starts with the same `lemtfidf` word weights as `simlex`. It also keeps the **sequence** of retained Greek lemmas in each verse, including repeated lemmas. Articles, conjunctions, prepositions, and interjections have no foundation weight and are absent from this sequence. The TF-IDF vector is renormalized after converting its stored integers back to decimals.
 
 For two verses, let `c` be their TF-IDF cosine. Token-level **Levenshtein distance** `d` is the minimum number of lemma insertions, deletions, or substitutions needed to change one retained sequence into the other. If their sequence lengths are `m` and `n`, define order-sensitive similarity `e = 1 - d / max(m,n)`. Identical sequences have `e=1`. For a three-lemma sequence compared with the same sequence plus one lemma, `d=1` and `e=0.75`.
 
@@ -87,7 +87,7 @@ For example, a word annotated with two codes contributes **0.5 to each**, rather
 
 ### `simw2v` and `simw2vnovel`: learned Greek-lemma context (experimental)
 
-The [Word2Vec builder](../scripts/build_word2vec_edges.py) trains a **new model on N1904 Greek lemmas**, not on the English glosses and not on a pretrained English model. Each verse is a training sentence. Skip-gram learns a 64-dimensional vector $e(t)$ for each lemma occurring at least three times, by trying to predict nearby lemmas in a five-word window (40 epochs, five negative samples, one worker, fixed seed). Articles and other frequent Greek words remain in the *training context*. In the later verse comparison, only words with `lemidf` and non-`proper` `typems` contribute. A verse needs at least three such in-vocabulary tokens.
+The [Word2Vec builder](https://github.com/tonyjurg/tf-idf-extention-edge-features/blob/main/scripts/build_word2vec_edges.py) trains a **new model on N1904 Greek lemmas**, not on the English glosses and not on a pretrained English model. Each verse is a training sentence. Skip-gram learns a 64-dimensional vector $e(t)$ for each lemma occurring at least three times, by trying to predict nearby lemmas in a five-word window (40 epochs, five negative samples, one worker, fixed seed). Articles and other frequent Greek words remain in the *training context*. In the later verse comparison, only words with `lemidf` and non-`proper` `typems` contribute. A verse needs at least three such in-vocabulary tokens.
 
 For eligible verse $v$, add one vector per occurrence, weighted by the existing verse-corpus IDF:
 

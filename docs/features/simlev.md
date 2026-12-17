@@ -8,7 +8,7 @@
 |---|---|
 | Kind | Directed, valued Text-Fabric edge feature, verse to verse, `int` |
 | Value | Combined similarity multiplied by 1,000,000 |
-| Generator | [`scripts/build_levenshtein_tfidf_edges.py`](../../scripts/build_levenshtein_tfidf_edges.py) |
+| Generator | [`scripts/build_levenshtein_tfidf_edges.py`](https://github.com/tonyjurg/tf-idf-extention-edge-features/blob/main/scripts/build_levenshtein_tfidf_edges.py) |
 | Depends on | N1904-TF v1.0.0 and [`lemtfidf`](lemma_weights.md) |
 | Status | Experimental; candidates for reading, not confirmed quotations |
 

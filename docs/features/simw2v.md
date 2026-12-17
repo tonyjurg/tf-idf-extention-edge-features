@@ -6,7 +6,7 @@
 |---|---|
 | Kind | Directed, valued verse-to-verse edge feature (`int`) |
 | Value | Cosine similarity × 1,000,000 |
-| Generator | [`scripts/build_word2vec_edges.py`](../../scripts/build_word2vec_edges.py) |
+| Generator | [`scripts/build_word2vec_edges.py`](https://github.com/tonyjurg/tf-idf-extention-edge-features/blob/main/scripts/build_word2vec_edges.py) |
 | Requires | N1904 Greek `lemma`, `typems`, and the generated `lemidf` feature |
 
 The script trains a **new skip-gram Word2Vec model on N1904 Greek lemmas**. It does not use English glosses or a pre-existing embedding. Each verse forms one training sentence; the model learns a 64-dimensional vector for each lemma with at least three occurrences. It uses a context window of five, 40 epochs, five negative samples, a fixed seed, and one worker.
